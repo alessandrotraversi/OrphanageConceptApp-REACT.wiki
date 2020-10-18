@@ -146,15 +146,15 @@ If in that child it makes sense to separate the graphic aspect from the other de
 ```
 // parent class
 %parent-class--layout{
-display: flex;
+     display: flex;
 }
 
 // first-child
 %first-child--layout{
-width: 200px;
+     width: 200px;
 }
 %first-child--skin{
-color: red;
+     color: red;
 }
 %first-child--child{
   a {
@@ -165,18 +165,18 @@ color: red;
 
 // btn
 %btn--layout{
-width: 200px;
+     width: 200px;
 }
 %btn--skin{
-color: red;
+     color: red;
 }
 
 // text
 %text--layout{
-width: 200px;
+     width: 200px;
 }
 %text--skin{
-color: red;
+     color: red;
 }
 %text--child{
 a {
