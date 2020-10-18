@@ -83,18 +83,127 @@ If your element has a child that doesn't require many styles use 'child'.
 If in that child it makes sense to separate the graphic aspect from the other declarations, use 'child-skin' too.
 ```
  .parent-class{
-    @include extend-array()
+    @include extend-array('parent-class--', 'layout')
     .parent-class__first-child{
-        @include extend-array()
+        @include extend-array('first-child--', 'layout', 'skin', 'child')
     }
     .parent-class__second-child{
-        @include extend-array()
+        @include extend-array(@include extend-array('second-child--', 'skin'))
 
         .second-child__btn{
-           @include extend-array()
+           @include extend-array('btn--', 'layout', 'skin')
         }
         .second-child__text{
-           @include extend-array()
+           @include extend-array('first-child--', 'layout', 'skin', 'child', 'child-skin')
+        }
+    }
+ }
+```
+
+5) write placeholder:
+
+```
+// parent class
+%parent-class--layout{}
+
+// first-child
+%first-child--layout{}
+%first-child--skin{}
+%first-child--child{}
+
+// btn
+%btn--layout{}
+%btn--skin{}
+
+// text
+%text--layout{}
+%text--skin{}
+%text--child{}
+%text--child-skin{}
+
+
+//render
+ .parent-class{
+    @include extend-array('parent-class--', 'layout')
+    .parent-class__first-child{
+        @include extend-array('first-child--', 'layout', 'skin', 'child')
+    }
+    .parent-class__second-child{
+        @include extend-array(@include extend-array('second-child--', 'skin'))
+
+        .second-child__btn{
+           @include extend-array('btn--', 'layout', 'skin')
+        }
+        .second-child__text{
+           @include extend-array('text--', 'layout', 'skin', 'child', 'child-skin')
+        }
+    }
+ }
+```
+
+5) Put your styles:
+
+```
+// parent class
+%parent-class--layout{
+display: flex;
+}
+
+// first-child
+%first-child--layout{
+width: 200px;
+}
+%first-child--skin{
+color: red;
+}
+%first-child--child{
+  a {
+     width: 200px;
+     color: red;
+  }
+}
+
+// btn
+%btn--layout{
+width: 200px;
+}
+%btn--skin{
+color: red;
+}
+
+// text
+%text--layout{
+width: 200px;
+}
+%text--skin{
+color: red;
+}
+%text--child{
+a {
+     width: 200px;
+  }
+}
+%text--child-skin{
+a {
+     color: red;
+  }
+}
+
+
+//render
+ .parent-class{
+    @include extend-array('parent-class--', 'layout')
+    .parent-class__first-child{
+        @include extend-array('first-child--', 'layout', 'skin', 'child')
+    }
+    .parent-class__second-child{
+        @include extend-array(@include extend-array('second-child--', 'skin'))
+
+        .second-child__btn{
+           @include extend-array('btn--', 'layout', 'skin')
+        }
+        .second-child__text{
+           @include extend-array('text--', 'layout', 'skin', 'child', 'child-skin')
         }
     }
  }
