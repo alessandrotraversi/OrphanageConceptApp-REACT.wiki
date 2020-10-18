@@ -58,8 +58,6 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
         @include extend-array()
     }
     .parent-class__second-child{
-        @include extend-array()
-
         .second-child__btn{
            @include extend-array()
         }
@@ -88,8 +86,6 @@ If in that child it makes sense to separate the graphic aspect from the other de
         @include extend-array('first-child--', 'layout', 'skin', 'child')
     }
     .parent-class__second-child{
-        @include extend-array(@include extend-array('second-child--', 'skin'))
-
         .second-child__btn{
            @include extend-array('btn--', 'layout', 'skin')
         }
@@ -129,8 +125,6 @@ If in that child it makes sense to separate the graphic aspect from the other de
         @include extend-array('first-child--', 'layout', 'skin', 'child')
     }
     .parent-class__second-child{
-        @include extend-array(@include extend-array('second-child--', 'skin'))
-
         .second-child__btn{
            @include extend-array('btn--', 'layout', 'skin')
         }
@@ -197,8 +191,6 @@ a {
         @include extend-array('first-child--', 'layout', 'skin', 'child')
     }
     .parent-class__second-child{
-        @include extend-array(@include extend-array('second-child--', 'skin'))
-
         .second-child__btn{
            @include extend-array('btn--', 'layout', 'skin')
         }
