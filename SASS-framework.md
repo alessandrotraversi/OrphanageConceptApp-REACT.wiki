@@ -20,13 +20,13 @@ IF your file is a framework module
 4) and it styles a real recursive ui component (like btn, layout, etc): **custom_object/**
 5) and it has helper class (like .clear, .bold, etc): **custom_utils/**
 
---
+---
 
 ### Module & page registrations
 IF your file is a custom page stylesheet, you must import it on react component as a dependencies
 IF your file is a framework module, you must import it on ROOT/src/styles/scss/custom.scss. Remeber, in this case the of import declaration position can provoke different behaviors, because this framework is inpared on BEM and ITCSS rules.
 
---
+---
 
 ### Main structure (yourstyle.scss)
 
@@ -40,16 +40,17 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
 1) Open your file
 2) Put your structure:
 `
-.parent-class{
+ .parent-class{
     .parent-class__first-child{}
     .parent-class__second-child{
         .second-child__btn{}
         .second-child__text{}
     }
-}
+ }
 `
 3) Use @include extend-array() for each element:
-.parent-class{
+`
+ .parent-class{
     @include extend-array()
     .parent-class__first-child{
         @include extend-array()
@@ -64,9 +65,10 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
            @include extend-array()
         }
     }
-}
+ }
 `
 4) In order to use this tool, _extend-array()_ require 2 or more params (:string):
+
 `@include extend-array('placeholder-root-name-', 'suffix-1', 'suffix-2', 'suffix-3')`
 
 5) Use correct suffix:
@@ -78,7 +80,7 @@ Otherwise use 'skin' suffix.
 If your element has a child that doesn't require many styles use 'child'.
 If in that child it makes sense to separate the graphic aspect from the other declarations, use 'child-skin' too.
 `
-.parent-class{
+ .parent-class{
     @include extend-array()
     .parent-class__first-child{
         @include extend-array()
@@ -93,5 +95,5 @@ If in that child it makes sense to separate the graphic aspect from the other de
            @include extend-array()
         }
     }
-}
+ }
 `
