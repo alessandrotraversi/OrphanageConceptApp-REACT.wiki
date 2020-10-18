@@ -30,15 +30,15 @@ IF your file is a **framework module**, you must import it **on ROOT/src/styles/
 
 ### Main structure (yourstyle.scss)
 
-**1) import dependecies**
-**2) put your custom placeholder**
-**3) render class and id**
+1) **import dependecies**
+2) **put your custom placeholder**
+3) **render class and id**
 
 ---
 
 ## !! Recommended process !! It is the most important documentation part. !!
-**1) Open your file**
-**2) Put your structure:**
+1) **Open your file**
+2) **Put your structure:**
 
 .parent-class{
     .parent-class__first-child{}
@@ -50,7 +50,7 @@ IF your file is a **framework module**, you must import it **on ROOT/src/styles/
 
 
 
-**3) Use @include extend-array() for each element:**
+3) **Use @include extend-array() for each element:**
 ```
  .parent-class{
     @include extend-array()
@@ -67,11 +67,11 @@ IF your file is a **framework module**, you must import it **on ROOT/src/styles/
     }
  }
 ```
-**4) In order to use this tool, _extend-array()_ require 2 or more params (:string):**
+4) **In order to use this tool, _extend-array()_ require 2 or more params (:string):**
 
 ```@include extend-array('placeholder-root-name-', 'suffix-1', 'suffix-2', 'suffix-3')```
 
-**5) Use correct suffix:**
+5) **Use correct suffix:**
 Think about what the class represents and use these four suffixes: layout, skin, child and child-skin.
 
 If the element you want to format requires width, height, positioning, margins and padding (anything that does not refer to graphic effects), use 'layout' suffix.
@@ -96,7 +96,7 @@ If in that child it makes sense to separate the graphic aspect from the other de
  }
 ```
 
-**6) Write placeholder:**
+6) **Write placeholder:**
 
 ```
 // parent class
@@ -135,7 +135,7 @@ If in that child it makes sense to separate the graphic aspect from the other de
  }
 ```
 
-**7) Put your styles:**
+7) **Put your styles:**
 
 ```
 // parent class
