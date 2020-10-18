@@ -24,7 +24,10 @@ IF your file is a framework module
 
 ### Module & page registrations
 IF your file is a **custom page stylesheet**, you must **import it on react component** as a dependencies
-IF your file is a **framework module**, you must import it **on ROOT/src/styles/scss/custom.scss**. Remeber, in this case the of import declaration position can provoke different behaviors, because this framework is inpared on BEM and ITCSS rules.
+
+IF your file is a **framework module**, you must import it **on ROOT/src/styles/scss/custom.scss**.
+
+Remeber, in this case the of import declaration position can provoke different behaviors, because this framework is inpared on BEM and ITCSS rules.
 
 ---
 
@@ -39,7 +42,7 @@ IF your file is a **framework module**, you must import it **on ROOT/src/styles/
 ## !! Recommended process !! It is the most important documentation part. !!
 1) **Open your file**
 2) **Put your structure:**
-
+```
 .parent-class{
     .parent-class__first-child{}
     .parent-class__second-child{
@@ -47,7 +50,7 @@ IF your file is a **framework module**, you must import it **on ROOT/src/styles/
         .second-child__text{}
     }
  }
-
+```
 
 
 3) **Use @include extend-array() for each element:**
