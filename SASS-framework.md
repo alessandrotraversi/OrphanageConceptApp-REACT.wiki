@@ -47,6 +47,7 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
         .second-child__text{}
     }
 }
+`
 3) Use @include extend-array() for each element:
 .parent-class{
     @include extend-array()
