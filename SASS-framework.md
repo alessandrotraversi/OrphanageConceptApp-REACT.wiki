@@ -39,17 +39,19 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
 ## !! Recommended process !! It is the most important documentation part. !!
 1) Open your file
 2) Put your structure:
-`
- .parent-class{
+
+.parent-class{
     .parent-class__first-child{}
     .parent-class__second-child{
         .second-child__btn{}
         .second-child__text{}
     }
  }
-`
+
+
+
 3) Use @include extend-array() for each element:
-`
+```
  .parent-class{
     @include extend-array()
     .parent-class__first-child{
@@ -66,10 +68,10 @@ IF your file is a framework module, you must import it on ROOT/src/styles/scss/c
         }
     }
  }
-`
+```
 4) In order to use this tool, _extend-array()_ require 2 or more params (:string):
 
-`@include extend-array('placeholder-root-name-', 'suffix-1', 'suffix-2', 'suffix-3')`
+```@include extend-array('placeholder-root-name-', 'suffix-1', 'suffix-2', 'suffix-3')```
 
 5) Use correct suffix:
 Think about what the class represents and use these four suffixes: layout, skin, child and child-skin.
@@ -79,7 +81,7 @@ Otherwise use 'skin' suffix.
 
 If your element has a child that doesn't require many styles use 'child'.
 If in that child it makes sense to separate the graphic aspect from the other declarations, use 'child-skin' too.
-`
+```
  .parent-class{
     @include extend-array()
     .parent-class__first-child{
@@ -96,4 +98,4 @@ If in that child it makes sense to separate the graphic aspect from the other de
         }
     }
  }
-`
+```
